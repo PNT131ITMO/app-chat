@@ -45,4 +45,12 @@ class MessageRepository(database: Database): ExposedRepository<Message, Long, Me
             else -> query
         })
     }
+
+    override suspend fun create(e: Message): Message {
+        val saved = super.create(e)
+
+        KeyDB.saveMessage(saved)
+
+        return saved
+    }
 }
